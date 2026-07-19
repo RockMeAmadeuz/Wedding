@@ -3,90 +3,902 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestra Boda | Haydee & Ariel - Haymee & Marcos</title>
+    <title>Nuestra Boda | Haydee & Ariel — Haymee & Marcos</title>
+
+    <!-- Open Graph para compartir en redes -->
+    <meta property="og:title" content="Nuestra Boda Doble | Haydee & Ariel — Haymee & Marcos">
+    <meta property="og:description" content="Sábado 5 de Septiembre de 2026 — Acompáñanos a celebrar">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#92A8D1">
+
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
+
+    <!-- Font Awesome para íconos (opcional, más elegantes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        :root { --blue-serenity: #92A8D1; --beige: #F5F0E6; --pink-touch: #F8D8D8; --text-dark: #333333; --white: #FFFFFF; }
-        body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-color: var(--beige); color: var(--text-dark); overflow-x: hidden; }
-        h1, h2 { font-family: 'Playfair Display', serif; text-align: center; margin: 0; }
-        
-        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background-image: linear-gradient(rgba(245, 240, 230, 0.8), rgba(255, 255, 255, 0.9)), url('parejas.jpg'); background-size: cover; background-position: center; padding: 20px; }
-        .leyenda { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; text-align: center; max-width: 600px; margin-bottom: 20px; }
-        
-        .section { padding: 50px 20px; text-align: center; background-color: var(--white); }
-        .section.alt { background-color: var(--beige); }
-        
-        .countdown { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
-        .time-box { background: var(--pink-touch); padding: 10px; border-radius: 8px; width: 60px; }
-        .time-box span { display: block; font-size: 1.5rem; font-weight: bold; }
-        
-        .itinerario-container { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 20px auto; }
-        .it-item { display: flex; align-items: center; gap: 15px; text-align: left; }
-        .it-icon { font-size: 1.3rem; color: var(--blue-serenity); width: 30px; text-align: center; }
-        
-        .btn { display: inline-block; background-color: var(--blue-serenity); color: var(--white); padding: 15px 30px; text-decoration: none; border-radius: 30px; font-weight: 500; margin-top: 20px; }
+        :root {
+            --blue-serenity: #92A8D1;
+            --blue-dark: #7b94c4;
+            --beige: #F5F0E6;
+            --beige-light: #FAF8F4;
+            --pink-touch: #F8D8D8;
+            --pink-soft: #fce8e8;
+            --text-dark: #333333;
+            --text-soft: #666666;
+            --white: #FFFFFF;
+            --gold: #c9a96e;
+            --transition-speed: 0.6s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--beige);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* ============ DECORACIÓN DE FONDO: PÉTALOS FLOTANTES ============ */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -60px;
+            opacity: 0;
+            animation: fallPetal linear infinite;
+            pointer-events: none;
+            font-size: 1.4rem;
+            filter: blur(0.5px);
+            will-change: transform, opacity;
+        }
+
+        @keyframes fallPetal {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) rotate(0deg) scale(0.6);
+            }
+            3% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 0.55;
+                transform: translateY(50vh) rotate(200deg) scale(0.9);
+            }
+            85% {
+                opacity: 0.25;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(105vh) rotate(380deg) scale(0.4);
+            }
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(160deg,
+                    var(--beige-light) 0%,
+                    var(--white) 40%,
+                    var(--pink-soft) 80%,
+                    var(--beige) 100%);
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 30% 25%, rgba(248, 216, 216, 0.4) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 60%, rgba(146, 168, 209, 0.2) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 80%, rgba(201, 169, 110, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-ornament {
+            font-size: 2.5rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            color: var(--gold);
+            opacity: 0.8;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                opacity: 0.55;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .title-boda {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--blue-serenity);
+            margin-bottom: 18px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .couples {
+            font-size: 2.6rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .couples span {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--blue-serenity);
+            font-style: italic;
+            margin: 6px 0;
+            letter-spacing: 2px;
+        }
+
+        .date {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+            color: var(--text-dark);
+            font-weight: 400;
+            text-align: center;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            animation: bounceDown 2s ease-in-out infinite;
+            cursor: pointer;
+            color: var(--blue-serenity);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator .line {
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(to bottom, var(--blue-serenity), transparent);
+            border-radius: 1px;
+        }
+
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ============ COUNTDOWN ============ */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: var(--text-dark);
+            padding: 16px 18px;
+            border-radius: 14px;
+            min-width: 62px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(146, 168, 209, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .time-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(146, 168, 209, 0.2), 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.9rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--blue-serenity);
+        }
+
+        .time-box small {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-soft);
+        }
+
+        /* ============ SECCIONES ============ */
+        .section {
+            padding: 70px 24px;
+            text-align: center;
+            background-color: var(--white);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .section.alt {
+            background-color: var(--beige-light);
+        }
+
+        .section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right,
+                    transparent,
+                    var(--blue-serenity),
+                    transparent);
+            border-radius: 1px;
+        }
+
+        .section:last-of-type::after {
+            display: none;
+        }
+
+        .icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: floatIcon 4s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .section h2 {
+            font-size: 1.7rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .section .subtitle {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* ============ BOTONES ============ */
+        .btn {
+            display: inline-block;
+            background-color: var(--blue-serenity);
+            color: var(--white);
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 18px;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 18px rgba(146, 168, 209, 0.35);
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn:hover::after {
+            width: 350px;
+            height: 350px;
+        }
+        .btn:hover {
+            background-color: var(--blue-dark);
+            box-shadow: 0 6px 24px rgba(146, 168, 209, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 12px rgba(146, 168, 209, 0.3);
+        }
+
+        .btn-pink {
+            background-color: var(--pink-touch);
+            color: var(--text-dark);
+            box-shadow: 0 4px 18px rgba(248, 216, 216, 0.5);
+        }
+        .btn-pink:hover {
+            background-color: #f0c8c8;
+            box-shadow: 0 6px 24px rgba(248, 216, 216, 0.65);
+        }
+
+        /* ============ GIFTS TEXT ============ */
+        .gifts-text {
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+        .gifts-text strong {
+            color: var(--text-dark);
+        }
+        .gifts-text em {
+            color: var(--blue-serenity);
+            font-style: italic;
+            display: block;
+            margin-top: 12px;
+        }
+
+        /* ============ BOTÓN DE MÚSICA FLOTANTE ============ */
+        .music-toggle {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--blue-serenity);
+            cursor: pointer;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--blue-serenity);
+            transition: all 0.35s ease;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 28px rgba(146, 168, 209, 0.35);
+            border-color: var(--blue-dark);
+            color: var(--blue-dark);
+        }
+
+        .music-toggle.playing {
+            background: var(--blue-serenity);
+            color: var(--white);
+            border-color: var(--blue-serenity);
+            animation: pulseMusic 2s ease-in-out infinite;
+        }
+
+        .music-toggle.playing:hover {
+            background: var(--blue-dark);
+            border-color: var(--blue-dark);
+        }
+
+        @keyframes pulseMusic {
+            0%,
+            100% {
+                box-shadow: 0 6px 22px rgba(146, 168, 209, 0.3);
+            }
+            50% {
+                box-shadow: 0 6px 36px rgba(146, 168, 209, 0.6), 0 0 0 14px rgba(146, 168, 209, 0.08);
+            }
+        }
+
+        /* Ondas sonoras decorativas alrededor del botón */
+        .music-waves {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 998;
+            width: 52px;
+            height: 52px;
+            pointer-events: none;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .music-waves.active {
+            opacity: 1;
+        }
+        .music-waves::before,
+        .music-waves::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 2px solid var(--blue-serenity);
+            animation: waveOut 2.2s ease-out infinite;
+            opacity: 0;
+        }
+        .music-waves::after {
+            animation-delay: 1.1s;
+        }
+        @keyframes waveOut {
+            0% {
+                width: 52px;
+                height: 52px;
+                opacity: 0.5;
+            }
+            100% {
+                width: 140px;
+                height: 140px;
+                opacity: 0;
+            }
+        }
+
+        /* ============ ANIMACIONES DE REVELACIÓN AL SCROLL ============ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* ============ FOOTER ============ */
+        .footer-note {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.8rem;
+            color: var(--text-soft);
+            letter-spacing: 1px;
+            background: var(--beige);
+            position: relative;
+            z-index: 1;
+        }
+        .footer-note .hearts {
+            color: var(--pink-touch);
+            font-size: 1rem;
+            letter-spacing: 3px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 600px) {
+            .couples {
+                font-size: 1.9rem;
+            }
+            .couples span {
+                font-size: 1.1rem;
+            }
+            .time-box {
+                min-width: 50px;
+                padding: 12px 10px;
+            }
+            .time-box span {
+                font-size: 1.5rem;
+            }
+            .section {
+                padding: 50px 16px;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.78rem;
+                letter-spacing: 0.5px;
+            }
+            .music-toggle {
+                bottom: 20px;
+                right: 16px;
+                width: 44px;
+                height: 44px;
+                font-size: 1rem;
+            }
+            .music-waves {
+                bottom: 20px;
+                right: 16px;
+                width: 44px;
+                height: 44px;
+            }
+            @keyframes waveOut {
+                0% {
+                    width: 44px;
+                    height: 44px;
+                    opacity: 0.5;
+                }
+                100% {
+                    width: 110px;
+                    height: 110px;
+                    opacity: 0;
+                }
+            }
+            .hero-ornament {
+                font-size: 1.8rem;
+                letter-spacing: 5px;
+            }
+            .scroll-indicator {
+                bottom: 20px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="hero">
-        <p class="leyenda">Dos historias que se entrelazan, cuatro corazones que dicen sí. ¡Acompáñennos a celebrar este día donde el amor se multiplica al doble!</p>
-        <h1>Haydee & Ariel <br><span style="color: var(--blue-serenity);">y</span><br> Haymee & Marcos</h1>
-        <div style="margin: 20px 0;">SÁBADO 5 DE SEPTIEMBRE DE 2026</div>
-        <div class="countdown" id="countdown">
+    <!-- ==================== PÉTALOS FLOTANTES DE FONDO ==================== -->
+    <div class="petals-container" id="petalsContainer" aria-hidden="true"></div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+        <div class="hero-ornament reveal">✦ ✦ ✦</div>
+        <div class="title-boda reveal reveal-delay-1">Nuestra Boda Doble</div>
+        <h1 class="couples reveal reveal-delay-2">
+            Haydee & Ariel
+            <span>— y —</span>
+            Haymee & Marcos
+        </h1>
+        <div class="date reveal reveal-delay-3">SÁBADO 5 DE SEPTIEMBRE DE 2026 · 4:00 PM</div>
+
+        <div class="countdown-container reveal reveal-delay-3" id="countdown">
             <div class="time-box"><span id="days">00</span><small>Días</small></div>
             <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
             <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
         </div>
-    </div>
 
-    <div class="section">
-        <h2>Programa de Boda</h2>
-        <div class="itinerario-container">
-            <div class="it-item"><div class="it-icon"><i class="fas fa-door-open"></i></div><h4>18:00 - Recepción</h4></div>
-            <div class="it-item"><div class="it-icon"><i class="fas fa-church"></i></div><h4>18:30 - Ceremonia</h4></div>
-            <div class="it-item"><div class="it-icon"><i class="fas fa-glass-cheers"></i></div><h4>19:00 - Cóctel y Fotos</h4></div>
-            <div class="it-item"><div class="it-icon"><i class="fas fa-utensils"></i></div><h4>20:00 - Banquete</h4></div>
-            <div class="it-item"><div class="it-icon"><i class="fas fa-birthday-cake"></i></div><h4>21:30 - Corte de Pastel</h4></div>
-            <div class="it-item"><div class="it-icon"><i class="fas fa-music"></i></div><h4>22:00 - Baile</h4></div>
-            <div class="it-item"><div class="it-icon"><i class="fas fa-car-side"></i></div><h4>00:00 - Despedida</h4></div>
+        <!-- Indicador de scroll -->
+        <div class="scroll-indicator" onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})" title="Desliza para más información">
+            <span>Scroll</span>
+            <div class="line"></div>
         </div>
-    </div>
+    </section>
 
-    <div class="section alt">
-        <h2>Código de Vestimenta: FORMAL</h2>
-        <p>Hombres: Evitar color azul.<br>Mujeres: Evitar color blanco.</p>
-    </div>
-
-    <div class="section">
-        <h2>Mesa de Regalos</h2>
-        <p style="max-width: 500px; margin: 0 auto;">El mejor regalo que nos pueden dar es su presencia para celebrar juntos este gran paso. <br><br>
-        Si desean tener un detalle adicional, contaremos con un buzón para lluvia de sobres el día del evento. <br><br>
-        <em>*Si optan por esta opción, les agradeceremos incluir una pequeña nota indicando si el detalle va dirigido a <strong>Haydee & Ariel</strong> o para <strong>Haymee & Marcos</strong>, para así poder agradecerles personalmente por todo su cariño.</em></p>
-    </div>
-
-    <div class="section alt">
+    <!-- ==================== UBICACIÓN ==================== -->
+    <section class="section reveal">
+        <div class="icon">📍</div>
         <h2>Ubicación</h2>
-        <a href="https://maps.app.goo.gl/H6aL83DqdpmbRJBK9" target="_blank" class="btn">Abrir en Google Maps</a>
-    </div>
+        <p class="subtitle">La ceremonia y celebración se llevarán a cabo en:</p>
+        <p style="font-weight:500; color:var(--text-dark); margin: 0;">
+            <em>Hacienda / Salón de Eventos</em>
+        </p>
+        <a href="https://maps.app.goo.gl/H6aL83DqdpmbRJBK9" target="_blank" rel="noopener noreferrer" class="btn">
+            <i class="fa-solid fa-map-location-dot" style="margin-right:6px;"></i> Abrir en Google Maps
+        </a>
+    </section>
 
-    <div class="section" style="padding-bottom: 60px;">
-        <h2>Confirmación de Asistencia</h2>
-        <p>Por favor, ayúdanos a confirmar tu asistencia lo antes posible.</p>
-        <a href="https://wa.me/526642715799?text=Hola, confirmo mi asistencia a la boda." class="btn" style="background-color: var(--pink-touch); color: var(--text-dark);">Confirmar con Haydee</a>
-    </div>
+    <!-- ==================== CÓDIGO DE VESTIMENTA ==================== -->
+    <section class="section alt reveal">
+        <div class="icon">👔</div>
+        <h2>Código de Vestimenta</h2>
+        <p style="margin-top:12px; font-size:1.3rem; font-weight:500; letter-spacing:2px; color:var(--text-dark);">
+            FORMAL
+        </p>
+        <p class="subtitle" style="max-width:420px; margin-left:auto; margin-right:auto;">
+            <i class="fa-solid fa-circle-info" style="color:var(--blue-serenity); margin-right:4px;"></i>
+            Por favor, evitar tonos similares a las parejas.<br>
+            <strong>Hombres:</strong> evitar color azul &nbsp;|&nbsp;
+            <strong>Mujeres:</strong> evitar color blanco.
+        </p>
+    </section>
 
-    <script>
-        const target = new Date("September 5, 2026 16:00:00").getTime();
-        setInterval(function() {
+    <!-- ==================== MESA DE REGALOS ==================== -->
+    <section class="section reveal">
+        <div class="icon">✉️</div>
+        <h2>Mesa de Regalos</h2>
+        <p class="gifts-text">
+            El mejor regalo que nos pueden dar es su presencia para celebrar juntos este gran paso.
+            <br><br>
+            Si desean tener un detalle adicional con nosotros, contaremos con un buzón para
+            <strong>lluvia de sobres</strong> (efectivo) el día del evento, lo cual nos será de gran ayuda
+            para esta nueva etapa.
+            <br><br>
+            <em>*Si prefieren obsequiarnos un regalo físico, también será recibido con muchísimo cariño.</em>
+        </p>
+    </section>
+
+    <!-- ==================== ASISTENCIA / RSVP ==================== -->
+    <section class="section alt reveal" style="padding-bottom: 90px;">
+        <div class="icon">📲</div>
+        <h2>Confirmar Asistencia</h2>
+        <p class="subtitle">Ayúdanos a confirmar tu asistencia para tener todo listo.</p>
+        <!-- Reemplaza el número de WhatsApp aquí con el tuyo -->
+        <a href="https://wa.me/5216642715799?text=Hola,%20quiero%20confirmar%20mi%20asistencia%20a%20la%20boda%20doble%20%F0%9F%92%8D"
+        target="_blank" rel="noopener noreferrer"
+        class="btn btn-pink">
+        <i class="fa-brands fa-whatsapp" style="margin-right:6px;"></i> Confirmar por WhatsApp
+    </a>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer-note reveal">
+    <p class="hearts">♥ &nbsp;♥ &nbsp;♥</p>
+    <p>Haydee & Ariel &nbsp;—&nbsp; Haymee & Marcos</p>
+    <p>5 de Septiembre de 2026</p>
+</div>
+
+<!-- ==================== BOTÓN DE MÚSICA FLOTANTE ==================== -->
+<button class="music-toggle" id="musicToggle" aria-label="Reproducir música" title="Reproducir / Pausar música">
+    <i class="fa-solid fa-music"></i>
+</button>
+<div class="music-waves" id="musicWaves" aria-hidden="true"></div>
+
+<!-- ==================== ELEMENTO DE AUDIO ==================== -->
+<audio id="bgMusic" preload="auto" loop>
+    <source src="tu-musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+</audio>
+
+<script>
+    (function() {
+        // ==================== PÉTALOS FLOTANTES ====================
+        const petalsContainer = document.getElementById('petalsContainer');
+        const petalEmojis = ['🌸', '💮', '🌷', '🪷', '🌺', '✿', '❀', '🌼'];
+        const totalPetals = 14;
+
+        function createPetal() {
+            const petal = document.createElement('span');
+            petal.classList.add('petal');
+            petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+            petal.style.left = Math.random() * 95 + '%';
+            petal.style.fontSize = (Math.random() * 1.4 + 0.8) + 'rem';
+            petal.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            petal.style.animationDelay = Math.random() * 8 + 's';
+            petal.style.opacity = (Math.random() * 0.35 + 0.2);
+            petalsContainer.appendChild(petal);
+
+            // Eliminar y recrear pétalo al terminar animación
+            const duration = parseFloat(petal.style.animationDuration) + parseFloat(petal.style.animationDelay);
+            setTimeout(() => {
+                if (petal.parentNode) {
+                    petal.remove();
+                    createPetal();
+                }
+            }, duration * 1000 + 500);
+        }
+
+        for (let i = 0; i < totalPetals; i++) {
+            setTimeout(() => createPetal(), i * 600);
+        }
+
+        // ==================== ANIMACIONES DE REVELACIÓN AL SCROLL ====================
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.12,
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ==================== CUENTA REGRESIVA ====================
+        const targetDate = new Date("September 5, 2026 16:00:00").getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownContainer = document.getElementById('countdown');
+
+        function updateCountdown() {
             const now = new Date().getTime();
-            const diff = target - now;
-            document.getElementById("days").innerText = Math.floor(diff / (1000*60*60*24));
-            document.getElementById("hours").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-            document.getElementById("minutes").innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
-        }, 1000);
-    </script>
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                if (countdownContainer) {
+                    countdownContainer.innerHTML =
+                        '<h3 style="margin-top:20px; font-family:\'Playfair Display\', serif; color: var(--blue-serenity);">✨ ¡Ha llegado el gran día! ✨</h3>';
+                }
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (daysEl) daysEl.innerText = days.toString().padStart(2, '0');
+            if (hoursEl) hoursEl.innerText = hours.toString().padStart(2, '0');
+            if (minutesEl) minutesEl.innerText = minutes.toString().padStart(2, '0');
+            if (secondsEl) secondsEl.innerText = seconds.toString().padStart(2, '0');
+        }
+
+        updateCountdown();
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        // ==================== CONTROL DE MÚSICA ====================
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicWaves = document.getElementById('musicWaves');
+        let musicPlaying = false;
+        let userInteracted = false;
+
+        function updateMusicUI() {
+            const icon = musicToggle.querySelector('i');
+            if (musicPlaying) {
+                musicToggle.classList.add('playing');
+                musicWaves.classList.add('active');
+                if (icon) {
+                    icon.classList.remove('fa-music');
+                    icon.classList.add('fa-volume-high');
+                }
+                musicToggle.setAttribute('aria-label', 'Pausar música');
+                musicToggle.setAttribute('title', 'Pausar música');
+            } else {
+                musicToggle.classList.remove('playing');
+                musicWaves.classList.remove('active');
+                if (icon) {
+                    icon.classList.remove('fa-volume-high');
+                    icon.classList.add('fa-music');
+                }
+                musicToggle.setAttribute('aria-label', 'Reproducir música');
+                musicToggle.setAttribute('title', 'Reproducir música');
+            }
+        }
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                musicPlaying = true;
+                updateMusicUI();
+            }).catch(err => {
+                console.log('Reproducción automática bloqueada por el navegador:', err.message);
+                musicPlaying = false;
+                updateMusicUI();
+            });
+        }
+
+        function pauseMusic() {
+            bgMusic.pause();
+            musicPlaying = false;
+            updateMusicUI();
+        }
+
+        musicToggle.addEventListener('click', () => {
+            userInteracted = true;
+            if (musicPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        });
+
+        // Intentar reproducción automática al cargar (muchos navegadores lo bloquean)
+        bgMusic.volume = 0.4;
+        playMusic();
+
+        // Si el usuario interactúa en cualquier parte de la página, intentar reproducir
+        document.addEventListener('click', (e) => {
+            if (!musicPlaying && !userInteracted && e.target !== musicToggle && !musicToggle.contains(e
+                    .target)) {
+                userInteracted = true;
+                playMusic();
+            }
+        }, { once: false });
+
+        // También al hacer scroll
+        document.addEventListener('scroll', () => {
+            if (!musicPlaying && !userInteracted) {
+                userInteracted = true;
+                playMusic();
+            }
+        }, { once: false });
+
+        // Manejar cambios de visibilidad (pausar al cambiar de pestaña, reanudar al volver)
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && musicPlaying) {
+                bgMusic.pause();
+            } else if (!document.hidden && musicPlaying) {
+                bgMusic.play().catch(() => {});
+            }
+        });
+
+        // ==================== SCROLL SUAVE PARA ANCLAS ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('🌸 Invitación de boda lista — Haydee & Ariel — Haymee & Marcos — 5 de Septiembre 2026 🌸');
+        console.log('🎵 Música: tu-musica.mp3 | Coloca tu archivo de audio en la misma carpeta.');
+    })();
+</script>
 </body>
 </html>
