@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda | Haydee & Ariel - Haymee & Marcos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root { --blue-serenity: #92A8D1; --beige: #F5F0E6; --pink-touch: #F8D8D8; --text-dark: #333333; --white: #FFFFFF; }
+        body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-color: var(--beige); color: var(--text-dark); overflow-x: hidden; }
+        h1, h2 { font-family: 'Playfair Display', serif; text-align: center; margin: 0; }
+        
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background-image: linear-gradient(rgba(245, 240, 230, 0.8), rgba(255, 255, 255, 0.9)), url('parejas.jpg'); background-size: cover; background-position: center; padding: 20px; }
+        .leyenda { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; text-align: center; max-width: 600px; margin-bottom: 20px; }
+        
+        .section { padding: 50px 20px; text-align: center; background-color: var(--white); }
+        .section.alt { background-color: var(--beige); }
+        
+        .countdown { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        .time-box { background: var(--pink-touch); padding: 10px; border-radius: 8px; width: 60px; }
+        .time-box span { display: block; font-size: 1.5rem; font-weight: bold; }
+        
+        .itinerario-container { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 20px auto; }
+        .it-item { display: flex; align-items: center; gap: 15px; text-align: left; }
+        .it-icon { font-size: 1.3rem; color: var(--blue-serenity); width: 30px; text-align: center; }
+        
+        .btn { display: inline-block; background-color: var(--blue-serenity); color: var(--white); padding: 15px 30px; text-decoration: none; border-radius: 30px; font-weight: 500; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <p class="leyenda">Dos historias que se entrelazan, cuatro corazones que dicen sí. ¡Acompáñennos a celebrar este día donde el amor se multiplica al doble!</p>
+        <h1>Haydee & Ariel <br><span style="color: var(--blue-serenity);">y</span><br> Haymee & Marcos</h1>
+        <div style="margin: 20px 0;">SÁBADO 5 DE SEPTIEMBRE DE 2026</div>
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>Días</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Programa de Boda</h2>
+        <div class="itinerario-container">
+            <div class="it-item"><div class="it-icon"><i class="fas fa-door-open"></i></div><h4>18:00 - Recepción</h4></div>
+            <div class="it-item"><div class="it-icon"><i class="fas fa-church"></i></div><h4>18:30 - Ceremonia</h4></div>
+            <div class="it-item"><div class="it-icon"><i class="fas fa-glass-cheers"></i></div><h4>19:00 - Cóctel y Fotos</h4></div>
+            <div class="it-item"><div class="it-icon"><i class="fas fa-utensils"></i></div><h4>20:00 - Banquete</h4></div>
+            <div class="it-item"><div class="it-icon"><i class="fas fa-birthday-cake"></i></div><h4>21:30 - Corte de Pastel</h4></div>
+            <div class="it-item"><div class="it-icon"><i class="fas fa-music"></i></div><h4>22:00 - Baile</h4></div>
+            <div class="it-item"><div class="it-icon"><i class="fas fa-car-side"></i></div><h4>00:00 - Despedida</h4></div>
+        </div>
+    </div>
+
+    <div class="section alt">
+        <h2>Código de Vestimenta: FORMAL</h2>
+        <p>Hombres: Evitar color azul.<br>Mujeres: Evitar color blanco.</p>
+    </div>
+
+    <div class="section">
+        <h2>Mesa de Regalos</h2>
+        <p style="max-width: 500px; margin: 0 auto;">El mejor regalo que nos pueden dar es su presencia para celebrar juntos este gran paso. <br><br>
+        Si desean tener un detalle adicional, contaremos con un buzón para lluvia de sobres el día del evento. <br><br>
+        <em>*Si optan por esta opción, les agradeceremos incluir una pequeña nota indicando si el detalle va dirigido a <strong>Haydee & Ariel</strong> o para <strong>Haymee & Marcos</strong>, para así poder agradecerles personalmente por todo su cariño.</em></p>
+    </div>
+
+    <div class="section alt">
+        <h2>Ubicación</h2>
+        <a href="https://maps.app.goo.gl/H6aL83DqdpmbRJBK9" target="_blank" class="btn">Abrir en Google Maps</a>
+    </div>
+
+    <div class="section" style="padding-bottom: 60px;">
+        <h2>Confirmación de Asistencia</h2>
+        <p>Por favor, ayúdanos a confirmar tu asistencia lo antes posible.</p>
+        <a href="https://wa.me/526642715799?text=Hola, confirmo mi asistencia a la boda." class="btn" style="background-color: var(--pink-touch); color: var(--text-dark);">Confirmar con Haydee</a>
+    </div>
+
+    <script>
+        const target = new Date("September 5, 2026 16:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = target - now;
+            document.getElementById("days").innerText = Math.floor(diff / (1000*60*60*24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById("minutes").innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+        }, 1000);
+    </script>
+</body>
+</html>
